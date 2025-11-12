@@ -1,0 +1,240 @@
+{
+  "scenarios": {
+    "Heating_machine": {
+      "scan_types": {
+        "workstation_without_human_scan": {
+          "scans": [
+            {
+              "name": "Scan1",
+              "files": [
+                {
+                  "name": "detected_mesh_planes.glb",
+                  "relativePath": "Heating_machine/workstation_without_human_scan/Scan1/7_12_2025/detected_mesh_planes.glb",
+                  "type": "glb"
+                },
+                {
+                  "name": "plane_mesh_segmented.glb",
+                  "relativePath": "Heating_machine/workstation_without_human_scan/Scan1/7_12_2025/plane_mesh_segmented.glb",
+                  "type": "glb"
+                },
+                {
+                  "name": "plane_mesh_segmented_hv.glb",
+                  "relativePath": "Heating_machine/workstation_without_human_scan/Scan1/7_12_2025/plane_mesh_segmented_hv.glb",
+                  "type": "glb"
+                },
+                {
+                  "name": "segmented_mesh_orig_texture.glb",
+                  "relativePath": "Heating_machine/workstation_without_human_scan/Scan1/7_12_2025/segmented_mesh_orig_texture.glb",
+                  "type": "glb"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "R_Air_Guage": {
+      "scan_types": {
+        "workstation_without_human_scan": {
+          "scans": [
+            {
+              "name": "Scan1",
+              "files": [
+                {
+                  "name": "detected_mesh_planes.glb",
+                  "relativePath": "R_Air_Guage/workstation_without_human_scan/Scan1/R_Air_Guage_Scan1/detected_mesh_planes.glb",
+                  "type": "glb"
+                },
+                {
+                  "name": "plane_mesh_segmented.glb",
+                  "relativePath": "R_Air_Guage/workstation_without_human_scan/Scan1/R_Air_Guage_Scan1/plane_mesh_segmented.glb",
+                  "type": "glb"
+                },
+                {
+                  "name": "plane_mesh_segmented_hv.glb",
+                  "relativePath": "R_Air_Guage/workstation_without_human_scan/Scan1/R_Air_Guage_Scan1/plane_mesh_segmented_hv.glb",
+                  "type": "glb"
+                },
+                {
+                  "name": "segmented_mesh_orig_texture.glb",
+                  "relativePath": "R_Air_Guage/workstation_without_human_scan/Scan1/R_Air_Guage_Scan1/segmented_mesh_orig_texture.glb",
+                  "type": "glb"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "R_Strapping": {
+      "scan_types": {
+        "workstation_without_human_scan": {
+          "scans": [
+            {
+              "name": "Scan1",
+              "files": [
+                {
+                  "name": "detected_mesh_planes.glb",
+                  "relativePath": "R_Strapping/workstation_without_human_scan/Scan1/R_Striping_machine_Scan1/detected_mesh_planes.glb",
+                  "type": "glb"
+                },
+                {
+                  "name": "plane_mesh_segmented.glb",
+                  "relativePath": "R_Strapping/workstation_without_human_scan/Scan1/R_Striping_machine_Scan1/plane_mesh_segmented.glb",
+                  "type": "glb"
+                },
+                {
+                  "name": "plane_mesh_segmented_hv.glb",
+                  "relativePath": "R_Strapping/workstation_without_human_scan/Scan1/R_Striping_machine_Scan1/plane_mesh_segmented_hv.glb",
+                  "type": "glb"
+                },
+                {
+                  "name": "segmented_mesh_orig_texture.glb",
+                  "relativePath": "R_Strapping/workstation_without_human_scan/Scan1/R_Striping_machine_Scan1/segmented_mesh_orig_texture.glb",
+                  "type": "glb"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "S_Drilling": {
+      "scan_types": {
+        "workstation_without_human_scan": {
+          "scans": [
+            {
+              "name": "Scan1",
+              "files": [
+                {
+                  "name": "detected_mesh_planes.glb",
+                  "relativePath": "S_Drilling/workstation_without_human_scan/Scan1/Drilling/detected_mesh_planes.glb",
+                  "type": "glb"
+                },
+                {
+                  "name": "plane_mesh_segmented.glb",
+                  "relativePath": "S_Drilling/workstation_without_human_scan/Scan1/Drilling/plane_mesh_segmented.glb",
+                  "type": "glb"
+                },
+                {
+                  "name": "plane_mesh_segmented_hv.glb",
+                  "relativePath": "S_Drilling/workstation_without_human_scan/Scan1/Drilling/plane_mesh_segmented_hv.glb",
+                  "type": "glb"
+                },
+                {
+                  "name": "segmented_mesh_orig_texture.glb",
+                  "relativePath": "S_Drilling/workstation_without_human_scan/Scan1/Drilling/segmented_mesh_orig_texture.glb",
+                  "type": "glb"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "S_Molding": {
+      "scan_types": {
+        "workstation_without_human_scan": {
+          "scans": [
+            {
+              "name": "Scan1",
+              "files": [
+                {
+                  "name": "detected_mesh_planes.glb",
+                  "relativePath": "S_Molding/workstation_without_human_scan/Scan1/9_13_2025/detected_mesh_planes.glb",
+                  "type": "glb"
+                },
+                {
+                  "name": "plane_mesh_segmented.glb",
+                  "relativePath": "S_Molding/workstation_without_human_scan/Scan1/9_13_2025/plane_mesh_segmented.glb",
+                  "type": "glb"
+                },
+                {
+                  "name": "plane_mesh_segmented_hv.glb",
+                  "relativePath": "S_Molding/workstation_without_human_scan/Scan1/9_13_2025/plane_mesh_segmented_hv.glb",
+                  "type": "glb"
+                },
+                {
+                  "name": "segmented_mesh_orig_texture.glb",
+                  "relativePath": "S_Molding/workstation_without_human_scan/Scan1/9_13_2025/segmented_mesh_orig_texture.glb",
+                  "type": "glb"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "laser_printing_machine": {
+      "scan_types": {
+        "workstation_without_human_scan": {
+          "scans": [
+            {
+              "name": "Scan1",
+              "files": [
+                {
+                  "name": "detected_mesh_planes.glb",
+                  "relativePath": "laser_printing_machine/workstation_without_human_scan/Scan1/9_14_2025/detected_mesh_planes.glb",
+                  "type": "glb"
+                },
+                {
+                  "name": "plane_mesh_segmented.glb",
+                  "relativePath": "laser_printing_machine/workstation_without_human_scan/Scan1/9_14_2025/plane_mesh_segmented.glb",
+                  "type": "glb"
+                },
+                {
+                  "name": "plane_mesh_segmented_hv.glb",
+                  "relativePath": "laser_printing_machine/workstation_without_human_scan/Scan1/9_14_2025/plane_mesh_segmented_hv.glb",
+                  "type": "glb"
+                },
+                {
+                  "name": "segmented_mesh_orig_texture.glb",
+                  "relativePath": "laser_printing_machine/workstation_without_human_scan/Scan1/9_14_2025/segmented_mesh_orig_texture.glb",
+                  "type": "glb"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "machine_press": {
+      "scan_types": {
+        "workstation_without_human_scan": {
+          "scans": [
+            {
+              "name": "Scan1",
+              "files": [
+                {
+                  "name": "detected_mesh_planes.glb",
+                  "relativePath": "machine_press/workstation_without_human_scan/Scan1/R_Press_Machine_Scan1/detected_mesh_planes.glb",
+                  "type": "glb"
+                },
+                {
+                  "name": "plane_mesh_segmented.glb",
+                  "relativePath": "machine_press/workstation_without_human_scan/Scan1/R_Press_Machine_Scan1/plane_mesh_segmented.glb",
+                  "type": "glb"
+                },
+                {
+                  "name": "plane_mesh_segmented_hv.glb",
+                  "relativePath": "machine_press/workstation_without_human_scan/Scan1/R_Press_Machine_Scan1/plane_mesh_segmented_hv.glb",
+                  "type": "glb"
+                },
+                {
+                  "name": "segmented_mesh_orig_texture.glb",
+                  "relativePath": "machine_press/workstation_without_human_scan/Scan1/R_Press_Machine_Scan1/segmented_mesh_orig_texture.glb",
+                  "type": "glb"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "metadata": {
+    "total_scenarios": 7,
+    "total_files": 28,
+    "generated_at": "2025-11-12T05:03:44.085651Z"
+  }
+}

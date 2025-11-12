@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Model Viewer - Roworks</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            overflow: hidden;
+            background: #1a1a1a;
+            color: #fff;
+        }
+
+        /* Login Screen */
+        .login-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .login-screen.hidden {
+            display: none;
+        }
+
+        .login-card {
+            background: white;
+            padding: 48px;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 400px;
+        }
+
+        .login-card h1 {
+            color: #333;
+            margin-bottom: 12px;
+            font-size: 28px;
+        }
+
+        .login-card p {
+            color: #666;
+            margin-bottom: 32px;
+            font-size: 14px;
+        }
+
+        .google-signin-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+            font-weight: 500;
+            color: #444;
+        }
+
+        .google-signin-btn:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .google-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            margin-top: 16px;
+            font-size: 14px;
+        }
+
+        /* Main Container */
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        .container.hidden {
+            display: none;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 320px;
+            background: #2a2a2a;
+            border-right: 1px solid #404040;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            background: #333;
+            border-bottom: 1px solid #404040;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .user-details {
+            flex: 1;
+        }
+
+        .user-name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .user-email {
+            font-size: 11px;
+            color: #999;
+        }
+
+        .logout-btn {
+            padding: 6px 12px;
+            background: #444;
+            border: none;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .logout-btn:hover {
+            background: #555;
+        }
+
+        .sidebar-header h1 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .sidebar-header p {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .sidebar-content {
+            padding: 16px;
+            flex: 1;
+        }
+
+        .scenario-section {
+            margin-bottom: 20px;
+        }
+
+        .scenario-header {
+            padding: 12px 16px;
+            background: #353535;
+            border-radius: 6px;
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .scenario-header:hover {
+            background: #404040;
+        }
+
+        .scenario-header.active {
+            background: #4a4a4a;
+        }
+
+        .scenario-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .scenario-badge {
+            background: #555;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+        }
+
+        .scan-types {
+            margin-top: 8px;
+            padding-left: 16px;
+            display: none;
+        }
+
+        .scan-types.show {
+            display: block;
+        }
+
+        .scan-type {
+            margin-bottom: 12px;
+        }
+
+        .scan-type-header {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 8px;
+            text-transform: capitalize;
+        }
+
+        .file-item {
+            padding: 8px 12px;
+            background: #2a2a2a;
+            border-radius: 4px;
+            margin-bottom: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .file-item:hover {
+            background: #353535;
+            border-color: #667eea;
+        }
+
+        .file-item.active {
+            background: #667eea;
+            border-color: #667eea;
+        }
+
+        /* Viewer */
+        .viewer {
+            flex: 1;
+            position: relative;
+        }
+
+        #canvas-container {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Loading overlay */
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+        }
+
+        .loading.hidden {
+            display: none;
+        }
+
+        .spinner {
+            border: 3px solid #404040;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Controls */
+        .controls {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(42, 42, 42, 0.9);
+            padding: 16px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .control-group {
+            margin-bottom: 12px;
+        }
+
+        .control-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .control-label {
+            font-size: 11px;
+            color: #999;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        button {
+            padding: 8px 16px;
+            background: #353535;
+            border: 1px solid #404040;
+            color: #fff;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            background: #4a4a4a;
+            border-color: #667eea;
+        }
+
+        button.active {
+            background: #667eea;
+            border-color: #667eea;
+        }
+
+        /* Info panel */
+        .info-panel {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(42, 42, 42, 0.9);
+            padding: 16px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            max-width: 300px;
+        }
+
+        .info-panel.hidden {
+            display: none;
+        }
+
+        .info-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .info-item {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 4px;
+        }
+
+        .info-item strong {
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div class="login-screen" id="login-screen">
+        <div class="login-card">
+            <h1>3D Model Viewer</h1>
+            <p>Sign in with your Roworks email to view 3D models</p>
+            <button class="google-signin-btn" id="google-signin">
+                <svg class="google-icon" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                </svg>
+                Sign in with Google
+            </button>
+            <div class="error-message" id="error-message"></div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container hidden" id="main-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="user-info">
+                    <img class="user-avatar" id="user-avatar" src="" alt="">
+                    <div class="user-details">
+                        <div class="user-name" id="user-name"></div>
+                        <div class="user-email" id="user-email"></div>
+                    </div>
+                    <button class="logout-btn" id="logout-btn">Logout</button>
+                </div>
+                <h1>3D Models</h1>
+                <p id="file-count">Loading models...</p>
+            </div>
+            <div class="sidebar-content" id="sidebar-content">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <div class="viewer">
+            <div id="canvas-container"></div>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <div>Loading model...</div>
+            </div>
+
+            <div class="controls">
+                <div class="control-group">
+                    <div class="control-label">View</div>
+                    <div class="button-group">
+                        <button id="btn-reset-camera">Reset Camera</button>
+                        <button id="btn-toggle-wireframe">Wireframe</button>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <div class="control-label">Background</div>
+                    <div class="button-group">
+                        <button id="btn-bg-dark" class="active">Dark</button>
+                        <button id="btn-bg-light">Light</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-panel hidden" id="info-panel">
+                <div class="info-title" id="model-name">No model loaded</div>
+                <div class="info-item"><strong>Scenario:</strong> <span id="model-scenario">-</span></div>
+                <div class="info-item"><strong>Scan Type:</strong> <span id="model-scan-type">-</span></div>
+                <div class="info-item"><strong>Vertices:</strong> <span id="model-vertices">-</span></div>
+                <div class="info-item"><strong>Faces:</strong> <span id="model-faces">-</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Google Sign-In Library -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+    <!-- Configuration -->
+    <script>
+        const CONFIG = {
+            GOOGLE_CLIENT_ID: '944061082839-b5cd5404pvcdhvcus43a5u7ssvd63d40.apps.googleusercontent.com',
+            API_ENDPOINT: 'https://j60a9o5qmc.execute-api.us-east-1.amazonaws.com/prod/auth',
+            ALLOWED_DOMAIN: 'roworks.ai'
+        };
+    </script>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+        // Global state
+        let scene, camera, renderer, controls;
+        let currentModel = null;
+        let wireframeEnabled = false;
+        let userToken = null;
+        let userData = null;
+        let fileIndex = null;
+
+        // Initialize Google Sign-In
+        function initGoogleSignIn() {
+            google.accounts.id.initialize({
+                client_id: CONFIG.GOOGLE_CLIENT_ID,
+                callback: handleGoogleSignIn,
+                hosted_domain: CONFIG.ALLOWED_DOMAIN
+            });
+
+            document.getElementById('google-signin').addEventListener('click', () => {
+                google.accounts.id.prompt();
+            });
+        }
+
+        // Handle Google Sign-In
+        async function handleGoogleSignIn(response) {
+            const token = response.credential;
+
+            try {
+                // Verify token with Lambda
+                const verifyResponse = await fetch(CONFIG.API_ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        action: 'verify',
+                        token: token,
+                        clientId: CONFIG.GOOGLE_CLIENT_ID
+                    })
+                });
+
+                const result = await verifyResponse.json();
+
+                if (result.success) {
+                    userToken = token;
+                    userData = result.user;
+                    showMainApp();
+                } else {
+                    showError(result.error || 'Authentication failed');
+                }
+            } catch (error) {
+                console.error('Error verifying token:', error);
+                showError('Failed to verify credentials. Please try again.');
+            }
+        }
+
+        // Show error message
+        function showError(message) {
+            document.getElementById('error-message').textContent = message;
+        }
+
+        // Show main app after successful login
+        function showMainApp() {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('main-container').classList.remove('hidden');
+
+            // Display user info
+            document.getElementById('user-name').textContent = userData.name;
+            document.getElementById('user-email').textContent = userData.email;
+            document.getElementById('user-avatar').src = userData.picture;
+
+            // Initialize 3D viewer
+            initScene();
+            loadFileIndex();
+        }
+
+        // Logout
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            userToken = null;
+            userData = null;
+            document.getElementById('main-container').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+            google.accounts.id.disableAutoSelect();
+        });
+
+        // Initialize Three.js scene
+        function initScene() {
+            const container = document.getElementById('canvas-container');
+
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x1a1a1a);
+
+            camera = new THREE.PerspectiveCamera(
+                75,
+                container.clientWidth / container.clientHeight,
+                0.1,
+                1000
+            );
+            camera.position.set(5, 5, 5);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            container.appendChild(renderer.domElement);
+
+            controls = new OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.05;
+
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+            scene.add(ambientLight);
+
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+            directionalLight.position.set(10, 10, 5);
+            scene.add(directionalLight);
+
+            const gridHelper = new THREE.GridHelper(10, 10, 0x444444, 0x222222);
+            scene.add(gridHelper);
+
+            window.addEventListener('resize', onWindowResize);
+
+            animate();
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            controls.update();
+            renderer.render(scene, camera);
+        }
+
+        function onWindowResize() {
+            const container = document.getElementById('canvas-container');
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+        }
+
+        // Load model with signed URL
+        async function loadModel(fileInfo, modelInfo) {
+            showLoading(true);
+
+            try {
+                // Get signed URL from Lambda
+                const response = await fetch(CONFIG.API_ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        action: 'generate_signed_url',
+                        token: userToken,
+                        clientId: CONFIG.GOOGLE_CLIENT_ID,
+                        filePaths: [fileInfo.relativePath]
+                    })
+                });
+
+                const result = await response.json();
+
+                if (!result.success || !result.signedUrls[fileInfo.relativePath]) {
+                    throw new Error('Failed to get signed URL');
+                }
+
+                const signedUrl = result.signedUrls[fileInfo.relativePath];
+
+                // Load the model
+                const loader = new GLTFLoader();
+                loader.load(
+                    signedUrl,
+                    (gltf) => {
+                        if (currentModel) {
+                            scene.remove(currentModel);
+                        }
+
+                        currentModel = gltf.scene;
+                        scene.add(currentModel);
+
+                        const box = new THREE.Box3().setFromObject(currentModel);
+                        const center = box.getCenter(new THREE.Vector3());
+                        const size = box.getSize(new THREE.Vector3());
+
+                        const maxDim = Math.max(size.x, size.y, size.z);
+                        const scale = 5 / maxDim;
+                        currentModel.scale.multiplyScalar(scale);
+
+                        box.setFromObject(currentModel);
+                        const newCenter = box.getCenter(new THREE.Vector3());
+                        currentModel.position.sub(newCenter);
+
+                        camera.position.set(5, 5, 5);
+                        controls.target.set(0, 0, 0);
+                        controls.update();
+
+                        updateInfoPanel(modelInfo, gltf);
+                        showLoading(false);
+                    },
+                    (progress) => {
+                        const percent = (progress.loaded / progress.total * 100).toFixed(0);
+                        console.log(`Loading: ${percent}%`);
+                    },
+                    (error) => {
+                        console.error('Error loading model:', error);
+                        showLoading(false);
+                        alert('Error loading model. Check console for details.');
+                    }
+                );
+            } catch (error) {
+                console.error('Error:', error);
+                showLoading(false);
+                alert('Failed to load model. Please try again.');
+            }
+        }
+
+        function updateInfoPanel(modelInfo, gltf) {
+            document.getElementById('model-name').textContent = modelInfo.name;
+            document.getElementById('model-scenario').textContent = modelInfo.scenario;
+            document.getElementById('model-scan-type').textContent = modelInfo.scanType;
+
+            let vertexCount = 0;
+            let faceCount = 0;
+
+            gltf.scene.traverse((child) => {
+                if (child.isMesh && child.geometry) {
+                    const positions = child.geometry.attributes.position;
+                    if (positions) vertexCount += positions.count;
+                    if (child.geometry.index) {
+                        faceCount += child.geometry.index.count / 3;
+                    }
+                }
+            });
+
+            document.getElementById('model-vertices').textContent = vertexCount.toLocaleString();
+            document.getElementById('model-faces').textContent = Math.floor(faceCount).toLocaleString();
+            document.getElementById('info-panel').classList.remove('hidden');
+        }
+
+        function showLoading(show) {
+            document.getElementById('loading').classList.toggle('hidden', !show);
+        }
+
+        // UI Controls
+        document.getElementById('btn-reset-camera').addEventListener('click', () => {
+            camera.position.set(5, 5, 5);
+            controls.target.set(0, 0, 0);
+            controls.update();
+        });
+
+        document.getElementById('btn-toggle-wireframe').addEventListener('click', (e) => {
+            wireframeEnabled = !wireframeEnabled;
+            e.target.classList.toggle('active', wireframeEnabled);
+
+            if (currentModel) {
+                currentModel.traverse((child) => {
+                    if (child.isMesh) {
+                        child.material.wireframe = wireframeEnabled;
+                    }
+                });
+            }
+        });
+
+        document.getElementById('btn-bg-dark').addEventListener('click', () => {
+            scene.background = new THREE.Color(0x1a1a1a);
+            document.getElementById('btn-bg-dark').classList.add('active');
+            document.getElementById('btn-bg-light').classList.remove('active');
+        });
+
+        document.getElementById('btn-bg-light').addEventListener('click', () => {
+            scene.background = new THREE.Color(0xf0f0f0);
+            document.getElementById('btn-bg-light').classList.add('active');
+            document.getElementById('btn-bg-dark').classList.remove('active');
+        });
+
+        // Load file index and build UI
+        async function loadFileIndex() {
+            try {
+                const response = await fetch('file_index.json');
+                const data = await response.json();
+                fileIndex = data;
+
+                buildSidebar(data);
+
+                const totalFiles = data.metadata.total_files;
+                const totalScenarios = data.metadata.total_scenarios;
+                document.getElementById('file-count').textContent =
+                    `${totalScenarios} scenarios, ${totalFiles} models`;
+
+            } catch (error) {
+                console.error('Error loading file index:', error);
+                document.getElementById('sidebar-content').innerHTML =
+                    '<p style="color: #f44; padding: 20px;">Error loading file index</p>';
+            }
+        }
+
+        function buildSidebar(data) {
+            const container = document.getElementById('sidebar-content');
+            container.innerHTML = '';
+
+            for (const [scenarioName, scenarioData] of Object.entries(data.scenarios)) {
+                const section = document.createElement('div');
+                section.className = 'scenario-section';
+
+                const fileCount = Object.values(scenarioData.scan_types)
+                    .reduce((acc, st) => acc + st.scans.reduce((a, s) => a + s.files.length, 0), 0);
+
+                const header = document.createElement('div');
+                header.className = 'scenario-header';
+                header.innerHTML = `
+                    <span class="scenario-name">${scenarioName.replace(/_/g, ' ')}</span>
+                    <span class="scenario-badge">${fileCount}</span>
+                `;
+
+                const scanTypesContainer = document.createElement('div');
+                scanTypesContainer.className = 'scan-types';
+
+                for (const [scanTypeName, scanTypeData] of Object.entries(scenarioData.scan_types)) {
+                    const scanTypeDiv = document.createElement('div');
+                    scanTypeDiv.className = 'scan-type';
+
+                    const scanTypeHeader = document.createElement('div');
+                    scanTypeHeader.className = 'scan-type-header';
+                    scanTypeHeader.textContent = scanTypeName.replace(/_/g, ' ');
+                    scanTypeDiv.appendChild(scanTypeHeader);
+
+                    for (const scan of scanTypeData.scans) {
+                        for (const file of scan.files) {
+                            const fileItem = document.createElement('div');
+                            fileItem.className = 'file-item';
+                            fileItem.textContent = file.name;
+                            fileItem.addEventListener('click', () => {
+                                document.querySelectorAll('.file-item').forEach(el => el.classList.remove('active'));
+                                fileItem.classList.add('active');
+
+                                loadModel(file, {
+                                    name: file.name,
+                                    scenario: scenarioName,
+                                    scanType: scanTypeName
+                                });
+                            });
+                            scanTypeDiv.appendChild(fileItem);
+                        }
+                    }
+
+                    scanTypesContainer.appendChild(scanTypeDiv);
+                }
+
+                header.addEventListener('click', () => {
+                    header.classList.toggle('active');
+                    scanTypesContainer.classList.toggle('show');
+                });
+
+                section.appendChild(header);
+                section.appendChild(scanTypesContainer);
+                container.appendChild(section);
+            }
+        }
+
+        // Initialize app
+        window.addEventListener('load', () => {
+            initGoogleSignIn();
+        });
+    </script>
+</body>
+</html>
